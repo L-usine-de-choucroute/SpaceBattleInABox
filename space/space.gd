@@ -42,6 +42,18 @@ func _ready():
 func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed("switch_layer_up"): switch_to_layer_up()
 	if event.is_action_pressed("switch_layer_down"): switch_to_layer_down()
+	if event.is_action_pressed("rotate_space_right"):
+		for position in ships_location._ships:
+			ships_location._ships[position].global_normal_rotate_y()
+	if event.is_action_pressed("rotate_space_left"):
+		for position in ships_location._ships:
+			ships_location._ships[position].global_reverse_rotate_y()
+	if event.is_action_pressed("rotate_space_right_up"):
+		for position in ships_location._ships:
+			ships_location._ships[position].global_normal_rotate_y()
+	if event.is_action_pressed("rotate_space_right_down"):
+		for position in ships_location._ships:
+			ships_location._ships[position].global_reverse_rotate_y()
 
 func switch_to_layer_up(): select_layer(selected_layer + 1)
 func switch_to_layer_down(): select_layer(selected_layer - 1)
@@ -67,7 +79,8 @@ func unfocus_layer(layer: int):
 
 func _on_space_layer_cell_clicked(layer_level: int, cell: Vector2i):
 	if (selected_tile == null):
-		select_tile(layer_level, cell)
+		if (ships_location.get_ship(cell.x, cell.y, layer_level) != null):
+			select_tile(layer_level, cell)
 	else:
 		var isMoved = try_move_ship_at_selected_tile(layer_level, cell)
 		if (isMoved): unselect_tile()
